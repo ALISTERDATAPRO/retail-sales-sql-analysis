@@ -1,39 +1,41 @@
 # Retail Sales SQL Analysis Project
 
-## Project Overview
+## 📌 Project Overview
 
-This project focuses on analyzing retail sales data using SQL to uncover valuable business insights related to revenue, customer behavior, product performance, and sales trends. The objective was to transform raw transactional data into meaningful information that can support data-driven business decisions.
+This project analyses retail sales data using SQL to identify sales performance patterns, revenue trends, product performance, customer behaviour and regional performance.
 
-Through SQL querying and analysis, I explored sales performance across products, regions, and customer segments while calculating key performance indicators (KPIs) commonly used in retail analytics.
+The objective is to transform raw transactional data into structured business insights that can support performance monitoring and data-driven decision-making.
 
----
-
-## Business Problem
-
-Retail businesses generate large volumes of transactional data every day. However, raw sales data alone provides limited value without proper analysis.
-
-This project aims to answer important business questions such as:
-
-- Which products generate the highest revenue?
-- Which product categories perform best?
-- How do sales vary across regions?
-- What are the monthly and seasonal sales trends?
-- Which customers contribute the most revenue?
-- What areas of the business require improvement?
+The analysis demonstrates how SQL can be used to extract, clean, aggregate and analyse business data while applying practical Key Performance Indicators (KPIs) commonly used in retail analytics.
 
 ---
 
-## Objectives
+## 🎯 Business Problem
+
+Retail businesses generate substantial volumes of transactional data, but raw records do not provide decision-makers with a clear view of business performance. SQL analysis is required to convert transactional data into measurable performance indicators and actionable insights.
+
+This project addresses key business questions around revenue, product performance, customer contribution, regional performance and sales trends:
+
+- Which products and categories generate the highest revenue and sales volume?
+- Which regions are performing strongly, and where are there opportunities for improvement?
+- How do sales performance and revenue change over time?
+- Which customers contribute the greatest share of revenue?
+- Which areas of the business require further attention based on the analysed KPIs?
+
+---
+
+## 🎯 Objectives
 
 The main objectives of this project were to:
 
-- Clean and prepare retail sales data for analysis.
-- Analyze sales performance using SQL.
-- Calculate key business KPIs.
-- Identify top-performing products and regions.
-- Discover customer purchasing patterns.
-- Generate actionable business insights.
-- Demonstrate practical SQL skills used by Data Analysts.
+- Prepare and validate the retail transaction data for analysis.
+- Use SQL to analyse sales performance across products, categories, customers and regions.
+- Calculate and evaluate key performance indicators (KPIs) used to measure revenue, sales volume and business performance.
+- Identify high- and low-performing products, categories and regions.
+- Analyse customer purchasing behaviour and contribution to overall revenue.
+- Identify sales trends and patterns that could support business planning.
+- Translate analytical findings into practical business insights and recommendations.
+- Demonstrate practical SQL techniques used in real-world business analysis.
 
 ---
 
