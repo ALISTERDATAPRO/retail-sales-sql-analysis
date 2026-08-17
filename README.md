@@ -1,319 +1,160 @@
-# Retail Sales SQL Analysis Project
+# Retail Sales SQL Analysis
 
-## 📌 Project Overview
+## Executive Summary
 
-This project analyses retail sales data using SQL to identify sales performance patterns, revenue trends, product performance, customer behaviour and regional performance.
+This project analyses retail sales transaction data using SQL to evaluate revenue performance, product and category performance, customer contribution, regional performance and sales trends.
 
-The objective is to transform raw transactional data into structured business insights that can support performance monitoring and data-driven decision-making.
+The objective is to transform raw transactional data into structured business intelligence that can support performance monitoring, identify areas of opportunity and provide practical recommendations for decision-making.
 
-The analysis demonstrates how SQL can be used to extract, clean, aggregate and analyse business data while applying practical Key Performance Indicators (KPIs) commonly used in retail analytics.
-
----
-
-## 🎯 Business Problem
-
-Retail businesses generate substantial volumes of transactional data, but raw records do not provide decision-makers with a clear view of business performance. SQL analysis is required to convert transactional data into measurable performance indicators and actionable insights.
-
-This project addresses key business questions around revenue, product performance, customer contribution, regional performance and sales trends:
-
-- Which products and categories generate the highest revenue and sales volume?
-- Which regions are performing strongly, and where are there opportunities for improvement?
-- How do sales performance and revenue change over time?
-- Which customers contribute the greatest share of revenue?
-- Which areas of the business require further attention based on the analysed KPIs?
+The project demonstrates an end-to-end analytical workflow, including data validation, SQL querying, aggregation, KPI calculation, performance analysis and interpretation of business results.
 
 ---
 
-## 🎯 Objectives
+## Business Problem
 
-The main objectives of this project were to:
+Retail organisations generate significant volumes of transactional data, but raw transaction records do not provide decision-makers with a clear understanding of overall business performance.
+
+This analysis uses SQL to investigate the underlying sales data and answer key business questions:
+
+- Which products and categories generate the highest revenue?
+- Which products generate the highest sales volume?
+- Which regions perform strongest and which require improvement?
+- How does revenue change over time?
+- Which customers contribute most significantly to revenue?
+- What patterns can be identified from customer purchasing behaviour?
+- Which areas of the business require further investigation or action?
+
+The goal is not simply to report sales figures, but to translate transactional data into meaningful business insights.
+
+---
+
+## Objectives
+
+The primary objectives of this project were to:
 
 - Prepare and validate the retail transaction data for analysis.
-- Use SQL to analyse sales performance across products, categories, customers and regions.
-- Calculate and evaluate key performance indicators (KPIs) used to measure revenue, sales volume and business performance.
-- Identify high- and low-performing products, categories and regions.
-- Analyse customer purchasing behaviour and contribution to overall revenue.
-- Identify sales trends and patterns that could support business planning.
-- Translate analytical findings into practical business insights and recommendations.
-- Demonstrate practical SQL techniques used in real-world business analysis.
+- Analyse revenue and sales performance using SQL.
+- Calculate key performance indicators (KPIs).
+- Evaluate product and category performance.
+- Analyse customer purchasing behaviour and revenue contribution.
+- Compare performance across regions and stores.
+- Identify trends and patterns in sales over time.
+- Identify high- and low-performing areas of the business.
+- Translate analytical findings into practical business recommendations.
+- Demonstrate practical SQL techniques used in business data analysis.
 
 ---
 
-## Dataset Information
+## Dataset
 
-The dataset contains retail transaction records including:
+The dataset contains retail transaction records covering sales activity across products, customers, regions and stores.
 
-| Column | Description |
-|----------|-------------|
-| Transaction ID | Unique identifier for each sale |
-| Order Date | Date of purchase |
-| Customer ID | Unique customer identifier |
-| Product Name | Product sold |
+### Dataset Fields
+
+| Field | Description |
+|---|---|
+| Transaction ID | Unique identifier for each transaction |
+| Order Date | Date on which the transaction occurred |
+| Customer ID | Unique identifier for each customer |
+| Product Name | Product purchased |
 | Category | Product category |
 | Quantity | Number of units sold |
-| Unit Price | Price per unit |
-| Revenue | Total sale amount |
-| Region | Sales region |
-| Store | Store location |
+| Unit Price | Selling price per unit |
+| Revenue | Total revenue generated by the transaction |
+| Region | Geographic sales region |
+| Store | Store or sales location |
 
 ---
 
-## Tools Used
+## Tools & Technologies
 
-- SQL
-- MySQL / PostgreSQL / SQL Server (adapt based on your database)
-- Navicat (Database Management Tool)
-- GitHub
-- Microsoft Excel (optional for validation and reporting)
+- **SQL** — Data querying, transformation and analysis
+- **Navicat** — Database management and SQL development environment
+- **Microsoft Excel** — Data validation and supporting analysis
+- **Power BI** — Business intelligence and dashboard development
+- **GitHub** — Project documentation and portfolio presentation
 
 ---
 
-## SQL Skills Demonstrated
+## Analytical Approach
+
+The analysis followed a structured data analytics workflow:
+
+### 1. Data Validation
+
+The dataset was reviewed to understand:
+
+- Data structure
+- Field types
+- Missing or inconsistent values
+- Transaction-level records
+- Revenue and quantity fields
+
+### 2. Data Exploration
+
+SQL was used to explore:
+
+- Transaction volumes
+- Product categories
+- Customers
+- Regions
+- Stores
+- Sales dates
+- Revenue distribution
+
+### 3. KPI Analysis
+
+Key performance indicators were calculated to establish a high-level view of business performance.
+
+### 4. Performance Analysis
+
+Sales performance was evaluated across:
+
+- Products
+- Categories
+- Customers
+- Regions
+- Stores
+- Time periods
+
+### 5. Trend Analysis
+
+Sales data was analysed over time to identify:
+
+- Monthly performance
+- Changes in revenue
+- Sales patterns
+- Potential seasonal behaviour
+
+### 6. Business Interpretation
+
+The analytical results were translated into business insights and recommendations rather than presenting SQL output alone.
+
+---
+
+## Key Performance Indicators
+
+The analysis focuses on several core retail KPIs.
+
+| KPI | Purpose |
+|---|---|
+| Total Revenue | Measures overall sales revenue |
+| Total Orders | Measures transaction volume |
+| Units Sold | Measures sales volume |
+| Average Order Value | Measures average revenue generated per transaction |
+| Revenue by Category | Evaluates category contribution |
+| Revenue by Region | Compares regional performance |
+| Revenue by Product | Identifies high-value products |
+| Customer Revenue Contribution | Identifies high-value customers |
+
+---
+
+## SQL Analysis
+
+The project demonstrates practical SQL techniques used in business analysis.
 
 ### Data Retrieval
 
-```sql
+```SQL
 SELECT *
 FROM sales;
-```
-
-### Filtering Data
-
-```sql
-SELECT *
-FROM sales
-WHERE revenue > 1000;
-```
-
-### Aggregations
-
-```sql
-SELECT
-    category,
-    SUM(revenue) AS total_revenue
-FROM sales
-GROUP BY category;
-```
-
-### Sorting Results
-
-```sql
-SELECT
-    product_name,
-    revenue
-FROM sales
-ORDER BY revenue DESC;
-```
-
-### Grouping Data
-
-```sql
-SELECT
-    region,
-    COUNT(*) AS total_orders
-FROM sales
-GROUP BY region;
-```
-
-### Using HAVING
-
-```sql
-SELECT
-    category,
-    SUM(revenue) AS total_sales
-FROM sales
-GROUP BY category
-HAVING SUM(revenue) > 50000;
-```
-
-### Joins
-
-```sql
-SELECT
-    c.customer_name,
-    s.revenue
-FROM sales s
-JOIN customers c
-ON s.customer_id = c.customer_id;
-```
-
----
-
-## Key Performance Indicators (KPIs)
-
-The following KPIs were calculated:
-
-### Total Revenue
-
-```sql
-SELECT SUM(revenue) AS total_revenue
-FROM sales;
-```
-
-### Average Order Value
-
-```sql
-SELECT AVG(revenue) AS average_order_value
-FROM sales;
-```
-
-### Total Orders
-
-```sql
-SELECT COUNT(*) AS total_orders
-FROM sales;
-```
-
-### Top Selling Products
-
-```sql
-SELECT
-    product_name,
-    SUM(quantity) AS units_sold
-FROM sales
-GROUP BY product_name
-ORDER BY units_sold DESC;
-```
-
-### Revenue by Region
-
-```sql
-SELECT
-    region,
-    SUM(revenue) AS total_revenue
-FROM sales
-GROUP BY region;
-```
-
----
-
-## Analysis Performed
-
-### 1. Product Performance Analysis
-
-Analyzed product sales to identify:
-
-- Best-selling products
-- Lowest-performing products
-- Highest revenue-generating products
-
-### 2. Customer Analysis
-
-Examined customer purchasing behavior to identify:
-
-- High-value customers
-- Repeat customers
-- Customer contribution to revenue
-
-### 3. Regional Analysis
-
-Compared performance across different regions to determine:
-
-- Highest revenue regions
-- Lowest revenue regions
-- Regional sales distribution
-
-### 4. Sales Trend Analysis
-
-Analyzed sales over time to identify:
-
-- Monthly trends
-- Seasonal patterns
-- Revenue growth opportunities
-
----
-
-## Key Insights
-
-### Revenue Insights
-
-- A small group of products generated the majority of total revenue.
-- Certain categories consistently outperformed others.
-
-### Customer Insights
-
-- A limited number of customers contributed a significant percentage of sales.
-- Repeat customers generated higher average revenue than one-time buyers.
-
-### Regional Insights
-
-- Some regions consistently outperformed others in both revenue and order volume.
-- Opportunities exist to improve sales performance in lower-performing regions.
-
-### Sales Trends
-
-- Sales displayed seasonal fluctuations throughout the year.
-- Peak sales periods highlighted opportunities for targeted marketing campaigns.
-
----
-
-## Business Recommendations
-
-Based on the analysis:
-
-1. Increase inventory for top-selling products.
-2. Develop promotional campaigns for underperforming categories.
-3. Focus customer retention efforts on high-value customers.
-4. Expand successful sales strategies to lower-performing regions.
-5. Prepare inventory and staffing for peak sales periods.
-
----
-
-## Project Outcome
-
-This project demonstrates practical SQL skills used in real-world data analysis.
-
-Key areas covered include:
-
-- Data extraction
-- Data cleaning
-- Data aggregation
-- KPI calculation
-- Business intelligence reporting
-- Insight generation
-- Decision support analytics
-
-The project highlights the ability to transform raw retail transaction data into actionable business insights using SQL.
-
----
-
-## Skills Developed
-
-- SQL Query Writing
-- Data Cleaning
-- Data Analysis
-- Data Aggregation
-- Business Intelligence
-- KPI Reporting
-- Problem Solving
-- Analytical Thinking
-- Retail Data Analysis
-- Database Management
-
----
-
-## Future Improvements
-
-Potential enhancements include:
-
-- Building an interactive Power BI dashboard.
-- Creating automated SQL reports.
-- Implementing advanced customer segmentation.
-- Adding predictive sales forecasting.
-- Integrating Excel and Power BI reporting.
-
----
-
-## Author
-
-**Alister**
-
-Aspiring Data Analyst focused on developing practical skills in:
-
-- SQL
-- Excel
-- Power BI
-- Data Cleaning
-- Business Analytics
-
-GitHub Portfolio Project showcasing SQL-based retail sales analysis and business intelligence reporting.
